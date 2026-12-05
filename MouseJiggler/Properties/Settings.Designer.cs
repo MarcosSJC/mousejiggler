@@ -94,5 +94,17 @@ namespace ArkaneSystems.MouseJiggler.Properties {
                 this["RespectLockedState"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("Mouse")]
+        public string InputMode {
+            get {
+                return ((string)(this["InputMode"]));
+            }
+            set {
+                this["InputMode"] = value;
+            }
+        }
     }
 }

@@ -109,6 +109,43 @@ internal static class Helpers
         $"failed to insert event to input stream; retval={returnValue}, errcode=0x{errorCode:x8}\n");
   }
 
+  /// <summary>
+  ///     Press and release F15: a key no keyboard has, so it does nothing visible, but Windows (and apps
+  ///     such as Microsoft Teams) count it as user activity. This is what the Caffeine utility does.
+  /// </summary>
+  internal static void PressF15 ()
+  {
+    Span<INPUT> inputs = stackalloc INPUT[2];
+
+    inputs[0] = new INPUT
+    {
+      type = INPUT_TYPE.INPUT_KEYBOARD,
+      Anonymous = new INPUT._Anonymous_e__Union
+      {
+        ki = new KEYBDINPUT { wVk = VIRTUAL_KEY.VK_F15, wScan = 0, dwFlags = 0, time = 0, dwExtraInfo = 0 }
+      }
+    };
+
+    inputs[1] = new INPUT
+    {
+      type = INPUT_TYPE.INPUT_KEYBOARD,
+      Anonymous = new INPUT._Anonymous_e__Union
+      {
+        ki = new KEYBDINPUT { wVk = VIRTUAL_KEY.VK_F15, wScan = 0, dwFlags = KEYBD_EVENT_FLAGS.KEYEVENTF_KEYUP, time = 0, dwExtraInfo = 0 }
+      }
+    };
+
+    var returnValue = PInvoke.SendInput(inputs, Marshal.SizeOf<INPUT>());
+
+    if (returnValue == 2)
+      return;
+    var errorCode = Marshal.GetLastWin32Error();
+
+    Debugger.Log (1,
+        "PressF15",
+        $"failed to insert key events to input stream; retval={returnValue}, errcode=0x{errorCode:x8}\n");
+  }
+
   #endregion Jiggling
 
   #region Movement detection

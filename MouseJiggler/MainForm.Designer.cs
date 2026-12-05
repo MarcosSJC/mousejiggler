@@ -45,6 +45,9 @@ namespace ArkaneSystems.MouseJiggler
       this.cbRespectLockedState = new System.Windows.Forms.CheckBox ();
       this.cbRandom = new System.Windows.Forms.CheckBox ();
       this.cmbJiggleMode = new System.Windows.Forms.ComboBox ();
+      this.rbMouse = new System.Windows.Forms.RadioButton ();
+      this.rbKeyboard = new System.Windows.Forms.RadioButton ();
+      this.cbStartWithWindows = new System.Windows.Forms.CheckBox ();
       this.trayMenu = new System.Windows.Forms.ContextMenuStrip (this.components);
       this.tsmiOpen = new System.Windows.Forms.ToolStripMenuItem ();
       this.tsmiStartJiggling = new System.Windows.Forms.ToolStripMenuItem ();
@@ -118,9 +121,12 @@ namespace ArkaneSystems.MouseJiggler
       this.panelSettings.Controls.Add (this.cbRespectLockedState);
       this.panelSettings.Controls.Add (this.cbRandom);
       this.panelSettings.Controls.Add (this.cmbJiggleMode);
+      this.panelSettings.Controls.Add (this.rbMouse);
+      this.panelSettings.Controls.Add (this.rbKeyboard);
+      this.panelSettings.Controls.Add (this.cbStartWithWindows);
       this.panelSettings.Location = new System.Drawing.Point (8, 42);
       this.panelSettings.Name = "panelSettings";
-      this.panelSettings.Size = new System.Drawing.Size (309, 120);
+      this.panelSettings.Size = new System.Drawing.Size (309, 172);
       this.panelSettings.TabIndex = 1;
       // 
       // nudPeriod
@@ -217,6 +223,41 @@ namespace ArkaneSystems.MouseJiggler
       this.cmbJiggleMode.TabIndex = 0;
       this.cmbJiggleMode.SelectedIndexChanged += this.cmbJiggleMode_SelectedIndexChanged;
       // 
+      // rbMouse
+      // 
+      this.rbMouse.AutoSize = true;
+      this.rbMouse.Checked = true;
+      this.rbMouse.Location = new System.Drawing.Point (10, 7);
+      this.rbMouse.Name = "rbMouse";
+      this.rbMouse.Size = new System.Drawing.Size (60, 19);
+      this.rbMouse.TabIndex = 9;
+      this.rbMouse.TabStop = true;
+      this.rbMouse.Text = resources.GetString ("rbMouse.Text");
+      this.rbMouse.UseVisualStyleBackColor = true;
+      this.rbMouse.CheckedChanged += this.rbInputMode_CheckedChanged;
+      // 
+      // rbKeyboard
+      // 
+      this.rbKeyboard.AutoSize = true;
+      this.rbKeyboard.Location = new System.Drawing.Point (100, 7);
+      this.rbKeyboard.Name = "rbKeyboard";
+      this.rbKeyboard.Size = new System.Drawing.Size (70, 19);
+      this.rbKeyboard.TabIndex = 10;
+      this.rbKeyboard.Text = resources.GetString ("rbKeyboard.Text");
+      this.rbKeyboard.UseVisualStyleBackColor = true;
+      this.rbKeyboard.CheckedChanged += this.rbInputMode_CheckedChanged;
+      // 
+      // cbStartWithWindows
+      // 
+      this.cbStartWithWindows.AutoSize = true;
+      this.cbStartWithWindows.Location = new System.Drawing.Point (10, 148);
+      this.cbStartWithWindows.Name = "cbStartWithWindows";
+      this.cbStartWithWindows.Size = new System.Drawing.Size (150, 19);
+      this.cbStartWithWindows.TabIndex = 11;
+      this.cbStartWithWindows.Text = resources.GetString ("cbStartWithWindows.Text");
+      this.cbStartWithWindows.UseVisualStyleBackColor = true;
+      this.cbStartWithWindows.CheckedChanged += this.cbStartWithWindows_CheckedChanged;
+      // 
       // trayMenu
       // 
       this.trayMenu.Items.AddRange (new System.Windows.Forms.ToolStripItem[] { this.tsmiOpen, this.tsmiStartJiggling, this.tsmiStopJiggling, this.tsmiExit });
@@ -298,6 +339,9 @@ namespace ArkaneSystems.MouseJiggler
     private System.Windows.Forms.Label lblDistanceLabel;
     private System.Windows.Forms.CheckBox cbMinimize;
     private System.Windows.Forms.ComboBox cmbJiggleMode;
+    private System.Windows.Forms.RadioButton rbMouse;
+    private System.Windows.Forms.RadioButton rbKeyboard;
+    private System.Windows.Forms.CheckBox cbStartWithWindows;
     private System.Windows.Forms.Panel panelBase;
     private System.Windows.Forms.CheckBox cbJiggling;
     private System.Windows.Forms.Button cmdAbout;

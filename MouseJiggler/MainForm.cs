@@ -89,6 +89,17 @@ public partial class MainForm : Form
     // so the showSettings option no longer changes anything.
     _ = showSettings;
 
+    // Mouse or keyboard (F15) mode, remembered between runs.
+    var keyboardMode = string.Equals (Settings.Default.InputMode, "Keyboard", StringComparison.OrdinalIgnoreCase);
+    this.rbKeyboard.Checked = keyboardMode;
+    this.rbMouse.Checked = !keyboardMode;
+    this.ApplyInputModeLayout ();
+
+    // "Start with Windows" reflects the real state of the Run registry entry.
+    this._initializing = true;
+    this.cbStartWithWindows.Checked = IsStartWithWindowsEnabled ();
+    this._initializing = false;
+
     // Component initial setting
     this.tsmiStartJiggling.Visible = !this.cbJiggling.Checked;
     this.tsmiStopJiggling.Visible = this.cbJiggling.Checked;
@@ -152,6 +163,12 @@ public partial class MainForm : Form
     if (!this.cbJiggling.Checked)
     {
       this.niTray.Text = GetResourceString ("MainForm_TrayNotJiggling");
+    }
+    else if (this.KeyboardMode)
+    {
+      var text = string.Format (GetResourceString ("MainForm_TrayKeyboardStatusFormat"), this.JigglePeriod);
+      var ellipsis = GetResourceString ("MainForm_TrayEllipsis");
+      this.niTray.Text = text.Length > MaxNotifyIconTextLength ? text[..(MaxNotifyIconTextLength - ellipsis.Length)] + ellipsis : text;
     }
     else
     {
@@ -275,6 +292,113 @@ public partial class MainForm : Form
 
   #endregion Property synchronization
 
+  #region Mouse / keyboard mode
+
+  private bool _initializing;
+
+  /// <summary>
+  ///     True when the app presses F15 (like Caffeine) instead of moving the mouse.
+  /// </summary>
+  private bool KeyboardMode => this.rbKeyboard.Checked;
+
+  private void rbInputMode_CheckedChanged (object? sender, EventArgs e)
+  {
+    // Both radio buttons raise this; only react to the one that became checked.
+    if (sender is RadioButton { Checked: false })
+      return;
+
+    Settings.Default.InputMode = this.KeyboardMode ? "Keyboard" : "Mouse";
+    Settings.Default.Save ();
+
+    this.ApplyInputModeLayout ();
+    this.Step = 0;
+    this.UpdateNotificationAreaText ();
+  }
+
+  /// <summary>
+  ///     Lays out the options for the current mode. Positions are given in design units (the panel is
+  ///     309 wide at design time) and scaled by the panel's actual width, so they stay right at any DPI.
+  ///     Mouse: pattern + random, interval, distance, then the general options.
+  ///     Keyboard: only interval and random, then the general options.
+  /// </summary>
+  private void ApplyInputModeLayout ()
+  {
+    var f = this.panelSettings.Width / 309f;
+    void Place (Control c, int x, int y) => c.Location = new System.Drawing.Point ((int)Math.Round (x * f), (int)Math.Round (y * f));
+
+    var mouse = !this.KeyboardMode;
+
+    this.panelSettings.SuspendLayout ();
+
+    this.cmbJiggleMode.Visible = mouse;
+    this.cbRandom.Visible = mouse;
+    this.lblDistanceLabel.Visible = mouse;
+    this.nudDistance.Visible = mouse;
+
+    Place (this.rbMouse, 10, 7);
+    Place (this.rbKeyboard, 100, 7);
+
+    int row;
+    if (mouse)
+    {
+      Place (this.cmbJiggleMode, 10, 36);
+      Place (this.cbRandom, 158, 40);
+      Place (this.lblPeriodLabel, 10, 69);
+      Place (this.nudPeriod, 156, 65);
+      Place (this.lblDistanceLabel, 10, 98);
+      Place (this.nudDistance, 156, 94);
+      row = 123;
+    }
+    else
+    {
+      Place (this.lblPeriodLabel, 10, 40);
+      Place (this.nudPeriod, 156, 36);
+      row = 65;
+    }
+
+    Place (this.cbRespectLockedState, 10, row);
+    Place (this.cbMinimize, 158, row);
+    Place (this.cbStartWithWindows, 10, row + 25);
+
+    this.panelSettings.Height = (int)Math.Round ((row + 49) * f);
+
+    this.panelSettings.ResumeLayout ();
+  }
+
+  #endregion Mouse / keyboard mode
+
+  #region Start with Windows
+
+  private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
+  private const string RunValueName = "MouseJiggler";
+
+  private static bool IsStartWithWindowsEnabled ()
+  {
+    using var key = Registry.CurrentUser.OpenSubKey (RunKeyPath, false);
+    return key?.GetValue (RunValueName) is string;
+  }
+
+  private void cbStartWithWindows_CheckedChanged (object? sender, EventArgs e)
+  {
+    if (this._initializing)
+      return;
+
+    using var key = Registry.CurrentUser.CreateSubKey (RunKeyPath, true);
+
+    if (this.cbStartWithWindows.Checked)
+    {
+      // Start already active ("--jiggle"), like Caffeine. Whether it starts hidden follows "Start minimized".
+      var exe = Environment.ProcessPath ?? Application.ExecutablePath;
+      key.SetValue (RunValueName, $"\"{exe}\" --jiggle");
+    }
+    else
+    {
+      key.DeleteValue (RunValueName, false);
+    }
+  }
+
+  #endregion Start with Windows
+
   #region Do the Jiggle!
 
   protected (int deltax, int deltay)[] Pattern = null!;
@@ -336,6 +460,15 @@ public partial class MainForm : Form
     // and guards against the execution-state request silently lapsing (observed on some Modern Standby
     // hardware) without our ever being notified.
     Helpers.StayAwake ();
+
+    // Keyboard mode: just press F15 (no mouse movement at all), like Caffeine.
+    if (this.KeyboardMode)
+    {
+      // "Random" is a mouse-only option, so the keyboard always uses the fixed interval.
+      Helpers.PressF15 ();
+      this.jiggleTimer.Interval = this.JigglePeriod * 1000;
+      return;
+    }
 
     // Don't jiggle if the user has moved the mouse since the last jiggle, to avoid interfering with user input.
     if (Helpers.HasMouseMoved ())

@@ -218,4 +218,7 @@
 
 {0}</value>
   </data>
+  <data name="MainForm_TrayKeyboardStatusFormat" xml:space="preserve">
+    <value>Pressing F15 every {0} s.</value>
+  </data>
 </root>

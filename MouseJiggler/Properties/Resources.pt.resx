@@ -137,4 +137,7 @@ Opções de linha de comando:
   -?, -h, --help - Mostra a ajuda e como usar
   --version - Mostra a versão</value>
   </data>
+  <data name="MainForm_TrayKeyboardStatusFormat" xml:space="preserve">
+    <value>Apertando F15 a cada {0} s.</value>
+  </data>
 </root>

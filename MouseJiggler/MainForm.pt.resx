@@ -54,4 +54,13 @@
   <data name="tsmiExit.Text" xml:space="preserve">
     <value>Sair</value>
   </data>
+  <data name="rbMouse.Text" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="rbKeyboard.Text" xml:space="preserve">
+    <value>Teclado</value>
+  </data>
+  <data name="cbStartWithWindows.Text" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+  </data>
 </root>

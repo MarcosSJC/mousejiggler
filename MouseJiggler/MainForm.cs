@@ -45,6 +45,11 @@ public partial class MainForm : Form
   public MainForm (bool jiggleOnStartup, bool minimizeOnStartup, JiggleMode jiggleMode, bool randomTimer, int jigglePeriod, int jiggleDistance, bool showSettings, bool respectLockedState)
   {
     this.InitializeComponent ();
+
+    // Sempre Online icon for the window (title bar / taskbar) and the notification area.
+    this.Icon = AppIcon.Get (new System.Drawing.Size (32, 32));
+    this.niTray.Icon = AppIcon.Get (SystemInformation.SmallIconSize);
+
     this.cmbJiggleMode.Format += (_, e) =>
     {
       if (e.ListItem is JiggleMode mode)
@@ -109,6 +114,8 @@ public partial class MainForm : Form
 
   private void MainForm_Load (object sender, EventArgs e)
   {
+    this.ApplyPalette ();
+
     SystemEvents.SessionSwitch += this.SystemEvents_SessionSwitch;
 
     // Listen for an external "--stop-jiggling" invocation asking us to stop, so that can be driven
@@ -212,7 +219,62 @@ public partial class MainForm : Form
   protected override void OnHandleCreated (EventArgs e)
   {
     base.OnHandleCreated (e);
+    Theme.ApplyTitleBar (this);
     this.RegisterToggleJigglingHotKey ();
+  }
+
+  /// <summary>
+  ///     Sempre Online palette: light surface, purple top bar (with "Ativado") across the whole width,
+  ///     teal "?" button. Sizes use the same design-unit scaling as <see cref="ApplyInputModeLayout" />.
+  /// </summary>
+  protected override void OnPaintBackground (PaintEventArgs e) => Theme.PaintFormBackground (this, e.Graphics);
+
+  private void ApplyPalette ()
+  {
+    var f = this.panelSettings.Width / 309f;
+    int S (int v) => (int)Math.Round (v * f);
+
+    this.BackColor = Theme.Surface;
+    this.ForeColor = Theme.OnSurface;
+
+    // Gradient background (painted by the form) shows through the layout panels, labels and toggles.
+    this.DoubleBuffered = true;
+    Theme.MakeTransparent (this.flpLayout, this.panelSettings, this.lblPeriodLabel, this.lblDistanceLabel,
+        this.rbMouse, this.rbKeyboard, this.cbRandom, this.cbRespectLockedState, this.cbMinimize, this.cbStartWithWindows);
+
+    // Top bar spans the full window width, flush with the title bar.
+    this.flpLayout.Padding = Padding.Empty;
+    this.flpLayout.Margin = Padding.Empty;
+    this.panelBase.Margin = Padding.Empty;
+    this.panelSettings.Margin = new Padding (S (8), S (8), S (8), S (8));
+    this.panelBase.Size = new System.Drawing.Size (this.panelSettings.Width + S (16), S (44));
+    this.panelBase.BackColor = Theme.Primary;
+
+    this.cbJiggling.ForeColor = Theme.OnPrimary;
+    this.cbJiggling.Font = new System.Drawing.Font (this.Font, System.Drawing.FontStyle.Bold);
+    this.cbJiggling.Location = new System.Drawing.Point (S (18), (this.panelBase.Height - this.cbJiggling.Height) / 2);
+
+    // Check boxes / radio buttons in teal (like the OK / "?" buttons), with a black tick.
+    Theme.StyleToggle (this.cbJiggling, Theme.Secondary, Theme.OnSecondary, Theme.OnPrimary, Theme.Primary);
+    foreach (var t in new ButtonBase[] { this.cbRandom, this.cbRespectLockedState, this.cbMinimize, this.cbStartWithWindows })
+      Theme.StyleToggle (t, Theme.Secondary, Theme.OnSecondary, Theme.UncheckedBorder, System.Drawing.Color.White);
+
+    // Mouse / Teclado selector: a slightly darker teal.
+    foreach (var t in new ButtonBase[] { this.rbMouse, this.rbKeyboard })
+      Theme.StyleToggle (t, Theme.SecondaryDark, Theme.OnSecondary, Theme.UncheckedBorder, System.Drawing.Color.White);
+
+    Theme.StyleAccentButton (this.cmdAbout);
+    this.cmdAbout.Size = new System.Drawing.Size (S (32), S (32));
+    this.cmdAbout.Location = new System.Drawing.Point (this.panelBase.Width - this.cmdAbout.Width - S (12), (this.panelBase.Height - this.cmdAbout.Height) / 2);
+    this.cmdAbout.Font = new System.Drawing.Font (this.Font, System.Drawing.FontStyle.Bold);
+
+    // Stretch the bar to the window's real inner width (no white strip on the right).
+    this.PerformLayout ();
+    if (this.ClientSize.Width > this.panelBase.Width)
+    {
+      this.panelBase.Width = this.ClientSize.Width;
+      this.cmdAbout.Left = this.panelBase.Width - this.cmdAbout.Width - S (12);
+    }
   }
 
   protected override void OnHandleDestroyed (EventArgs e)
@@ -246,7 +308,7 @@ public partial class MainForm : Form
     {
       _ = MessageBox.Show (this,
           string.Format (GetResourceString ("MainForm_HotKeyRegistrationFailed"), ToggleJigglingHotKeyText),
-          @"Mouse Jiggler",
+          @"Sempre Online",
           MessageBoxButtons.OK,
           MessageBoxIcon.Warning);
     }
@@ -356,11 +418,12 @@ public partial class MainForm : Form
       row = 65;
     }
 
-    Place (this.cbRespectLockedState, 10, row);
-    Place (this.cbMinimize, 158, row);
-    Place (this.cbStartWithWindows, 10, row + 25);
+    // General options, one per line, in this order.
+    Place (this.cbStartWithWindows, 10, row);
+    Place (this.cbMinimize, 10, row + 25);
+    Place (this.cbRespectLockedState, 10, row + 50);
 
-    this.panelSettings.Height = (int)Math.Round ((row + 49) * f);
+    this.panelSettings.Height = (int)Math.Round ((row + 74) * f);
 
     this.panelSettings.ResumeLayout ();
   }
@@ -370,7 +433,7 @@ public partial class MainForm : Form
   #region Start with Windows
 
   private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-  private const string RunValueName = "MouseJiggler";
+  private const string RunValueName = "SempreOnline";
 
   private static bool IsStartWithWindowsEnabled ()
   {

@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="$this.Text" xml:space="preserve">
-    <value>Mouse Jiggler</value>
+    <value>Sempre Online</value>
   </data>
   <data name="cbJiggling.Text" xml:space="preserve">
     <value>启用晃动</value>
@@ -40,7 +40,7 @@
     <value>秒</value>
   </data>
   <data name="niTray.Text" xml:space="preserve">
-    <value>Mouse Jiggler</value>
+    <value>Sempre Online</value>
   </data>
   <data name="tsmiOpen.Text" xml:space="preserve">
     <value>打开</value>

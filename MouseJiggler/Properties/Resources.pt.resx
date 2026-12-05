@@ -55,7 +55,7 @@
     <value>Movendo o mouse a cada {0} s,{1} modo: {2} (Δ {3}).</value>
   </data>
   <data name="Program_AlreadyRunning" xml:space="preserve">
-    <value>O Mouse Jiggler já está aberto. Encerrando.</value>
+    <value>O Sempre Online já está aberto. Encerrando.</value>
   </data>
   <data name="Program_Error_DistanceTooLong" xml:space="preserve">
     <value>O multiplicador de distância não pode ser maior que 120.</value>
@@ -97,27 +97,30 @@
     <value>Pausa o movimento (e deixa o PC dormir) enquanto o computador estiver bloqueado.</value>
   </data>
   <data name="Program_OptStopJiggling_Description" xml:space="preserve">
-    <value>Manda o Mouse Jiggler que já está aberto parar de mover o mouse e sai. Não abre o programa.</value>
+    <value>Manda o Sempre Online que já está aberto parar de mover o mouse e sai. Não abre o programa.</value>
   </data>
   <data name="Program_NoInstanceToStop" xml:space="preserve">
-    <value>Nenhum Mouse Jiggler aberto foi encontrado para parar.</value>
+    <value>Nenhum Sempre Online aberto foi encontrado para parar.</value>
   </data>
   <data name="Program_RootCommand_Description" xml:space="preserve">
     <value>Move o mouse virtualmente, para o computador não parecer ocioso.</value>
   </data>
   <data name="Program_UnexpectedError_Console" xml:space="preserve">
-    <value>O Mouse Jiggler encontrou um erro inesperado: {0}</value>
+    <value>O Sempre Online encontrou um erro inesperado: {0}</value>
   </data>
   <data name="Program_UnexpectedError_Dialog" xml:space="preserve">
-    <value>O Mouse Jiggler encontrou um erro inesperado:
+    <value>O Sempre Online encontrou um erro inesperado:
 
 {0}</value>
   </data>
   <data name="AboutBox_Description" xml:space="preserve">
-    <value>Um utilitário que mexe o ponteiro do mouse de tempos em tempos para o computador não parecer ocioso (evita proteção de tela e o status "Ausente").
+    <value>Sempre Online — baseado no Mouse Jiggler, de Alistair J. R. Young (Arkane Systems).
 
-Marque "Ativado" para começar a mexer o mouse; desmarque para parar.
-O modo de movimento tem quatro opções:
+Um utilitário que, de tempos em tempos, mexe o ponteiro do mouse ou aperta a tecla F15 para o computador não parecer ocioso (evita proteção de tela e o status "Ausente").
+
+Marque "Ativado" para começar; desmarque para parar.
+Escolha "Mouse" para mexer o ponteiro ou "Teclado" para apertar F15 (uma tecla que não existe no teclado e não faz nada na tela, como o Caffeine).
+No modo Mouse, o tipo de movimento tem quatro opções:
   - Normal: o ponteiro se mexe um pouquinho a cada movimento.
   - Zen: o sistema acha que o ponteiro se mexeu, mas ele não sai do lugar. Pode não funcionar com a detecção de ociosidade de todos os programas.
   - Círculo: o ponteiro se move em círculo.
@@ -133,7 +136,7 @@ Opções de linha de comando:
   -d, --distance &lt;distância&gt; - Define o multiplicador de distância. [padrão: 1]
   -g, --settings - Inicia com os ajustes abertos.
   -l, --respect-locked-state - Pausa enquanto o computador estiver bloqueado.
-  --stop-jiggling - Manda o Mouse Jiggler já aberto parar e sai.
+  --stop-jiggling - Manda o Sempre Online já aberto parar e sai.
   -?, -h, --help - Mostra a ajuda e como usar
   --version - Mostra a versão</value>
   </data>

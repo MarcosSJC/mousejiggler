@@ -24,6 +24,18 @@ public sealed partial class AboutBox : Form
   {
     this.InitializeComponent ();
 
+    // Sempre Online icon instead of the original logo, kept square.
+    this.pbLogo.Image = AppIcon.LargeBitmap ();
+    this.pbLogo.SizeMode = PictureBoxSizeMode.Zoom;
+
+    // Sempre Online palette: purple title bar, light surface, teal OK button.
+    this.BackColor = Theme.Surface;
+    this.ForeColor = Theme.OnSurface;
+    this.DoubleBuffered = true;
+    Theme.MakeTransparent (this.baseLayout, this.pbLogo, this.lbProductName, this.lbVersion, this.lbCopyright, this.lbCompanyName);
+    Theme.StyleAccentButton (this.cmdOk);
+    this.HandleCreated += (_, _) => Theme.ApplyTitleBar (this);
+
     // Initialize the about box to display the product information from the assembly information.
     this.Text = string.Format (GetResourceString ("AboutBox_TitleFormat"), AssemblyTitle);
     this.lbProductName.Text = AssemblyProduct;
@@ -33,6 +45,8 @@ public sealed partial class AboutBox : Form
     // Translated description when the current language has one; otherwise the assembly description (English).
     this.tbDescription.Text = Resources.ResourceManager.GetString ("AboutBox_Description", Resources.Culture)?.ReplaceLineEndings ("\r\n") ?? AssemblyDescription;
   }
+
+  protected override void OnPaintBackground (PaintEventArgs e) => Theme.PaintFormBackground (this, e.Graphics);
 
   private void cmdOk_Click (object sender, EventArgs e) => this.Close ();
 

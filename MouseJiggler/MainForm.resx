@@ -172,7 +172,7 @@
 </value>
   </data>
   <data name="$this.Text" xml:space="preserve">
-    <value>Mouse Jiggler</value>
+    <value>Sempre Online</value>
   </data>
   <data name="cbJiggling.Text" xml:space="preserve">
     <value>Jiggling?</value>
@@ -199,7 +199,7 @@
     <value>s</value>
   </data>
   <data name="niTray.Text" xml:space="preserve">
-    <value>Mouse Jiggler</value>
+    <value>Sempre Online</value>
   </data>
   <data name="tsmiOpen.Text" xml:space="preserve">
     <value>Open</value>

@@ -52,7 +52,7 @@ public static class Program
         Console.Error.WriteLine (string.Format (GetResourceString ("Program_UnexpectedError_Console"), ex.Message));
       else
         MessageBox.Show (string.Format (GetResourceString ("Program_UnexpectedError_Dialog"), ex.Message),
-            @"Mouse Jiggler",
+            @"Sempre Online",
             MessageBoxButtons.OK,
             MessageBoxIcon.Error);
 
@@ -87,7 +87,7 @@ public static class Program
       _ = Application.SetHighDpiMode (HighDpiMode.SystemAware);
       Application.EnableVisualStyles ();
       Application.SetCompatibleTextRenderingDefault (false);
-      Application.SetColorMode (SystemColorMode.System);
+      Application.SetColorMode (SystemColorMode.Classic); // light surface for the Sempre Online palette
 
       // Detach from console before running the application, as we won't be needing it anymore.
       if (AttachedToConsole)

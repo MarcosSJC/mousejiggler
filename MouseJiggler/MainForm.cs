@@ -114,6 +114,16 @@ public partial class MainForm : Form
 
   protected override void OnFormClosing (FormClosingEventArgs e)
   {
+    // Closing the window (X button, Alt+F4) only hides it to the notification area.
+    // The application really exits through the tray menu's Exit item (Application.Exit),
+    // or when Windows shuts down / the user logs off.
+    if (e.CloseReason == CloseReason.UserClosing)
+    {
+      e.Cancel = true;
+      this.MinimizeToTray ();
+      return;
+    }
+
     SystemEvents.SessionSwitch -= this.SystemEvents_SessionSwitch;
 
     this._stopJigglingWait?.Unregister (null);
@@ -386,8 +396,6 @@ public partial class MainForm : Form
   }
 
   #region Minimize and restore
-
-  private void cmdTrayify_Click (object sender, EventArgs e) => this.MinimizeToTray ();
 
   private void niTray_DoubleClick (object sender, EventArgs e) => this.RestoreFromTray ();
 

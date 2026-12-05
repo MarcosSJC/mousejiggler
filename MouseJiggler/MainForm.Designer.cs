@@ -34,7 +34,6 @@ namespace ArkaneSystems.MouseJiggler
       this.flpLayout = new System.Windows.Forms.FlowLayoutPanel ();
       this.panelBase = new System.Windows.Forms.Panel ();
       this.cmdAbout = new System.Windows.Forms.Button ();
-      this.cmdTrayify = new System.Windows.Forms.Button ();
       this.cbSettings = new System.Windows.Forms.CheckBox ();
       this.cbJiggling = new System.Windows.Forms.CheckBox ();
       this.panelSettings = new System.Windows.Forms.Panel ();
@@ -82,7 +81,6 @@ namespace ArkaneSystems.MouseJiggler
       // panelBase
       // 
       this.panelBase.Controls.Add (this.cmdAbout);
-      this.panelBase.Controls.Add (this.cmdTrayify);
       this.panelBase.Controls.Add (this.cbSettings);
       this.panelBase.Controls.Add (this.cbJiggling);
       this.panelBase.Location = new System.Drawing.Point (8, 8);
@@ -92,23 +90,13 @@ namespace ArkaneSystems.MouseJiggler
       // 
       // cmdAbout
       // 
-      this.cmdAbout.Location = new System.Drawing.Point (218, 2);
+      this.cmdAbout.Location = new System.Drawing.Point (264, 2);
       this.cmdAbout.Name = "cmdAbout";
       this.cmdAbout.Size = new System.Drawing.Size (40, 23);
       this.cmdAbout.TabIndex = 2;
       this.cmdAbout.Text = "?";
       this.cmdAbout.UseVisualStyleBackColor = true;
       this.cmdAbout.Click += this.cmdAbout_Click;
-      // 
-      // cmdTrayify
-      // 
-      this.cmdTrayify.Location = new System.Drawing.Point (264, 2);
-      this.cmdTrayify.Name = "cmdTrayify";
-      this.cmdTrayify.Size = new System.Drawing.Size (40, 23);
-      this.cmdTrayify.TabIndex = 3;
-      this.cmdTrayify.Text = "🔽";
-      this.cmdTrayify.UseVisualStyleBackColor = true;
-      this.cmdTrayify.Click += this.cmdTrayify_Click;
       // 
       // cbSettings
       // 
@@ -328,7 +316,6 @@ namespace ArkaneSystems.MouseJiggler
     private System.Windows.Forms.CheckBox cbJiggling;
     private System.Windows.Forms.Button cmdAbout;
     private System.Windows.Forms.NotifyIcon niTray;
-    private System.Windows.Forms.Button cmdTrayify;
     private System.Windows.Forms.ContextMenuStrip trayMenu;
     private System.Windows.Forms.CheckBox cbRandom;
     private System.Windows.Forms.CheckBox cbRespectLockedState;

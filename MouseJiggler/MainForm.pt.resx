@@ -16,19 +16,19 @@
     <value>Mouse Jiggler</value>
   </data>
   <data name="cbJiggling.Text" xml:space="preserve">
-    <value>Ligado?</value>
+    <value>Ativado</value>
   </data>
   <data name="cbSettings.Text" xml:space="preserve">
     <value>Ajustes...</value>
   </data>
   <data name="cbRandom.Text" xml:space="preserve">
-    <value>Aleatório?</value>
+    <value>Aleatório</value>
   </data>
   <data name="cbMinimize.Text" xml:space="preserve">
-    <value>Iniciar minimizado?</value>
+    <value>Iniciar minimizado</value>
   </data>
   <data name="cbRespectLockedState.Text" xml:space="preserve">
-    <value>Pausar ao bloquear?</value>
+    <value>Pausar ao bloquear</value>
   </data>
   <data name="lblPeriodLabel.Text" xml:space="preserve">
     <value>Intervalo (s):</value>

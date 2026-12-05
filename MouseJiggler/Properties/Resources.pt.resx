@@ -116,13 +116,13 @@
   <data name="AboutBox_Description" xml:space="preserve">
     <value>Um utilitário que mexe o ponteiro do mouse de tempos em tempos para o computador não parecer ocioso (evita proteção de tela e o status "Ausente").
 
-Marque "Ligado?" para começar a mexer o mouse; desmarque para parar.
-O modo de movimento (em "Ajustes...") tem quatro opções:
+Marque "Ativado" para começar a mexer o mouse; desmarque para parar.
+O modo de movimento tem quatro opções:
   - Normal: o ponteiro se mexe um pouquinho a cada movimento.
   - Zen: o sistema acha que o ponteiro se mexeu, mas ele não sai do lugar. Pode não funcionar com a detecção de ociosidade de todos os programas.
   - Círculo: o ponteiro se move em círculo.
   - Linear: o ponteiro desliza para a esquerda e para a direita.
-Nos ajustes também dá para escolher o intervalo (em segundos), o multiplicador de distância, uma variação aleatória no tempo e pausar enquanto o Windows estiver bloqueado.
+Também dá para escolher o intervalo (em segundos), o multiplicador de distância, uma variação aleatória no tempo e pausar enquanto o Windows estiver bloqueado.
 
 Opções de linha de comando:
   -j, --jiggle - Inicia já ligado.

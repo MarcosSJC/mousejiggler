@@ -34,7 +34,6 @@ namespace ArkaneSystems.MouseJiggler
       this.flpLayout = new System.Windows.Forms.FlowLayoutPanel ();
       this.panelBase = new System.Windows.Forms.Panel ();
       this.cmdAbout = new System.Windows.Forms.Button ();
-      this.cbSettings = new System.Windows.Forms.CheckBox ();
       this.cbJiggling = new System.Windows.Forms.CheckBox ();
       this.panelSettings = new System.Windows.Forms.Panel ();
       this.nudPeriod = new System.Windows.Forms.NumericUpDown ();
@@ -81,7 +80,6 @@ namespace ArkaneSystems.MouseJiggler
       // panelBase
       // 
       this.panelBase.Controls.Add (this.cmdAbout);
-      this.panelBase.Controls.Add (this.cbSettings);
       this.panelBase.Controls.Add (this.cbJiggling);
       this.panelBase.Location = new System.Drawing.Point (8, 8);
       this.panelBase.Name = "panelBase";
@@ -98,16 +96,6 @@ namespace ArkaneSystems.MouseJiggler
       this.cmdAbout.UseVisualStyleBackColor = true;
       this.cmdAbout.Click += this.cmdAbout_Click;
       // 
-      // cbSettings
-      // 
-      this.cbSettings.Location = new System.Drawing.Point (88, 5);
-      this.cbSettings.Name = "cbSettings";
-      this.cbSettings.Size = new System.Drawing.Size (77, 19);
-      this.cbSettings.TabIndex = 1;
-      this.cbSettings.Text = resources.GetString ("cbSettings.Text");
-      this.cbSettings.UseVisualStyleBackColor = true;
-      this.cbSettings.CheckedChanged += this.cbSettings_CheckedChanged;
-      // 
       // cbJiggling
       // 
       this.cbJiggling.AutoSize = true;
@@ -123,7 +111,7 @@ namespace ArkaneSystems.MouseJiggler
       // 
       this.panelSettings.Controls.Add (this.nudPeriod);
       this.panelSettings.Controls.Add (this.lblPeriodLabel);
-      this.panelSettings.Controls.Add (this.lbPeriod);
+      // lbPeriod (repeated interval text) is no longer added to the panel: the interval box already shows it.
       this.panelSettings.Controls.Add (this.nudDistance);
       this.panelSettings.Controls.Add (this.lblDistanceLabel);
       this.panelSettings.Controls.Add (this.cbMinimize);
@@ -134,7 +122,6 @@ namespace ArkaneSystems.MouseJiggler
       this.panelSettings.Name = "panelSettings";
       this.panelSettings.Size = new System.Drawing.Size (309, 120);
       this.panelSettings.TabIndex = 1;
-      this.panelSettings.Visible = false;
       // 
       // nudPeriod
       // 
@@ -269,7 +256,7 @@ namespace ArkaneSystems.MouseJiggler
       this.niTray.ContextMenuStrip = this.trayMenu;
       this.niTray.Icon = (System.Drawing.Icon)resources.GetObject ("niTray.Icon");
       this.niTray.Text = resources.GetString ("niTray.Text");
-      this.niTray.DoubleClick += this.niTray_DoubleClick;
+      this.niTray.MouseClick += this.niTray_MouseClick;
       // 
       // MainForm
       // 
@@ -312,7 +299,6 @@ namespace ArkaneSystems.MouseJiggler
     private System.Windows.Forms.CheckBox cbMinimize;
     private System.Windows.Forms.ComboBox cmbJiggleMode;
     private System.Windows.Forms.Panel panelBase;
-    private System.Windows.Forms.CheckBox cbSettings;
     private System.Windows.Forms.CheckBox cbJiggling;
     private System.Windows.Forms.Button cmdAbout;
     private System.Windows.Forms.NotifyIcon niTray;

@@ -85,12 +85,9 @@ public partial class MainForm : Form
       this.nudDistance.Value = this.nudDistance.Minimum; // or any default value within the range
     this.JiggleDistance = (int)this.nudDistance.Value;
 
-    // Show settings panel on startup if requested
-    if (showSettings)
-    {
-      this.cbSettings.Checked = true;
-      this.panelSettings.Visible = true;
-    }
+    // The settings panel is always shown (the "Settings..." toggle was removed),
+    // so the showSettings option no longer changes anything.
+    _ = showSettings;
 
     // Component initial setting
     this.tsmiStartJiggling.Visible = !this.cbJiggling.Checked;
@@ -249,7 +246,6 @@ public partial class MainForm : Form
 
   #region Property synchronization
 
-  private void cbSettings_CheckedChanged (object sender, EventArgs e) => this.panelSettings.Visible = this.cbSettings.Checked;
 
   private void cbMinimize_CheckedChanged (object sender, EventArgs e) => this.MinimizeOnStartup = this.cbMinimize.Checked;
 
@@ -398,6 +394,13 @@ public partial class MainForm : Form
   #region Minimize and restore
 
   private void niTray_DoubleClick (object sender, EventArgs e) => this.RestoreFromTray ();
+
+  // A single left click on the notification-area icon opens the window (right click still shows the menu).
+  private void niTray_MouseClick (object? sender, MouseEventArgs e)
+  {
+    if (e.Button == MouseButtons.Left)
+      this.RestoreFromTray ();
+  }
 
   private void MinimizeToTray ()
   {

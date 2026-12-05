@@ -25,7 +25,7 @@ namespace ArkaneSystems.MouseJiggler.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool MinimizeOnStartup {
             get {
                 return ((bool)(this["MinimizeOnStartup"]));
@@ -85,7 +85,7 @@ namespace ArkaneSystems.MouseJiggler.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool RespectLockedState {
             get {
                 return ((bool)(this["RespectLockedState"]));
@@ -97,13 +97,25 @@ namespace ArkaneSystems.MouseJiggler.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("Mouse")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Keyboard")]
         public string InputMode {
             get {
                 return ((string)(this["InputMode"]));
             }
             set {
                 this["InputMode"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool FirstRunDone {
+            get {
+                return ((bool)(this["FirstRunDone"]));
+            }
+            set {
+                this["FirstRunDone"] = value;
             }
         }
     }

@@ -100,10 +100,22 @@ public partial class MainForm : Form
     this.rbMouse.Checked = !keyboardMode;
     this.ApplyInputModeLayout ();
 
+    // First run: "Start with Windows" is on by default. After that, the user's choice (the Run entry) rules.
+    if (!Settings.Default.FirstRunDone)
+    {
+      WriteStartWithWindowsEntry ();
+      Settings.Default.FirstRunDone = true;
+      Settings.Default.Save ();
+    }
+
     // "Start with Windows" reflects the real state of the Run registry entry.
     this._initializing = true;
     this.cbStartWithWindows.Checked = IsStartWithWindowsEnabled ();
     this._initializing = false;
+
+    // Portable: if the exe was moved (e.g. to C:\), make the startup entry follow it.
+    if (this.cbStartWithWindows.Checked)
+      WriteStartWithWindowsEntry ();
 
     // Component initial setting
     this.tsmiStartJiggling.Visible = !this.cbJiggling.Checked;
@@ -115,6 +127,10 @@ public partial class MainForm : Form
   private void MainForm_Load (object sender, EventArgs e)
   {
     this.ApplyPalette ();
+
+    // The notification-area icon is always there, with the window open or hidden.
+    this.niTray.Visible = true;
+    this.UpdateNotificationAreaText ();
 
     SystemEvents.SessionSwitch += this.SystemEvents_SessionSwitch;
 
@@ -446,18 +462,24 @@ public partial class MainForm : Form
     if (this._initializing)
       return;
 
-    using var key = Registry.CurrentUser.CreateSubKey (RunKeyPath, true);
-
     if (this.cbStartWithWindows.Checked)
-    {
-      // Start already active ("--jiggle"), like Caffeine. Whether it starts hidden follows "Start minimized".
-      var exe = Environment.ProcessPath ?? Application.ExecutablePath;
-      key.SetValue (RunValueName, $"\"{exe}\" --jiggle");
-    }
+      WriteStartWithWindowsEntry ();
     else
     {
+      using var key = Registry.CurrentUser.CreateSubKey (RunKeyPath, true);
       key.DeleteValue (RunValueName, false);
     }
+  }
+
+  /// <summary>
+  ///     Points the Run entry at this exe. Start already active ("--jiggle"), like Caffeine; whether it starts
+  ///     hidden follows "Start minimized". Also called at startup, so moving the portable exe keeps it working.
+  /// </summary>
+  private static void WriteStartWithWindowsEntry ()
+  {
+    var exe = Environment.ProcessPath ?? Application.ExecutablePath;
+    using var key = Registry.CurrentUser.CreateSubKey (RunKeyPath, true);
+    key.SetValue (RunValueName, $"\"{exe}\" --jiggle");
   }
 
   #endregion Start with Windows
@@ -611,7 +633,10 @@ public partial class MainForm : Form
   {
     this.Visible = true;
     this.ShowInTaskbar = true;
-    this.niTray.Visible = false;
+    if (this.WindowState == FormWindowState.Minimized)
+      this.WindowState = FormWindowState.Normal;
+    this.Activate ();
+    // The notification-area icon stays visible while the window is open.
   }
 
   #endregion Minimize and restore

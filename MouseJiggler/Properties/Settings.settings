@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="MinimizeOnStartup" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="JigglePeriod" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">60</Value>
@@ -18,10 +18,13 @@
       <Value Profile="(Default)">1</Value>
     </Setting>
     <Setting Name="RespectLockedState" Type="System.Boolean" Scope="User">
-      <Value Profile="(Default)">False</Value>
+      <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="InputMode" Type="System.String" Scope="User">
-      <Value Profile="(Default)">Mouse</Value>
+      <Value Profile="(Default)">Keyboard</Value>
+    </Setting>
+    <Setting Name="FirstRunDone" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
     </Setting>
   </Settings>
 </SettingsFile>

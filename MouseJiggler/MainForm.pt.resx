@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="$this.Text" xml:space="preserve">
+    <value>Mouse Jiggler</value>
+  </data>
+  <data name="cbJiggling.Text" xml:space="preserve">
+    <value>Ligado?</value>
+  </data>
+  <data name="cbSettings.Text" xml:space="preserve">
+    <value>Ajustes...</value>
+  </data>
+  <data name="cbRandom.Text" xml:space="preserve">
+    <value>Aleatório?</value>
+  </data>
+  <data name="cbMinimize.Text" xml:space="preserve">
+    <value>Iniciar minimizado?</value>
+  </data>
+  <data name="cbRespectLockedState.Text" xml:space="preserve">
+    <value>Pausar ao bloquear?</value>
+  </data>
+  <data name="lblPeriodLabel.Text" xml:space="preserve">
+    <value>Intervalo (s):</value>
+  </data>
+  <data name="lblDistanceLabel.Text" xml:space="preserve">
+    <value>Distância (×):</value>
+  </data>
+  <data name="lbPeriod.Text" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="niTray.Text" xml:space="preserve">
+    <value>Mouse Jiggler</value>
+  </data>
+  <data name="tsmiOpen.Text" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="tsmiStartJiggling.Text" xml:space="preserve">
+    <value>Ligar</value>
+  </data>
+  <data name="tsmiStopJiggling.Text" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="tsmiExit.Text" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+</root>

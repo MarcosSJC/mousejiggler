@@ -47,8 +47,13 @@ public partial class MainForm : Form
     this.InitializeComponent ();
 
     // Sempre Online icon for the window (title bar / taskbar) and the notification area.
-    this.Icon = AppIcon.Get (new System.Drawing.Size (32, 32));
-    this.niTray.Icon = AppIcon.Get (SystemInformation.SmallIconSize);
+    // Colored while active, gray while turned off (see UpdateStateIcons).
+    this._windowIconOn = AppIcon.Get (new System.Drawing.Size (32, 32));
+    this._windowIconOff = AppIcon.GetGray (new System.Drawing.Size (32, 32));
+    this._trayIconOn = AppIcon.Get (SystemInformation.SmallIconSize);
+    this._trayIconOff = AppIcon.GetGray (SystemInformation.SmallIconSize);
+    this.Icon = this._windowIconOff;
+    this.niTray.Icon = this._trayIconOff;
 
     this.cmbJiggleMode.Format += (_, e) =>
     {
@@ -181,8 +186,26 @@ public partial class MainForm : Form
     this.cbJiggling.Checked = false;
   }
 
+  private readonly System.Drawing.Icon _windowIconOn;
+  private readonly System.Drawing.Icon _windowIconOff;
+  private readonly System.Drawing.Icon _trayIconOn;
+  private readonly System.Drawing.Icon _trayIconOff;
+
+  /// <summary>Colored icons while active, gray while turned off.</summary>
+  private void UpdateStateIcons ()
+  {
+    var on = this.cbJiggling.Checked;
+    var tray = on ? this._trayIconOn : this._trayIconOff;
+    var window = on ? this._windowIconOn : this._windowIconOff;
+    if (this.niTray.Icon != tray)
+      this.niTray.Icon = tray;
+    if (this.Icon != window)
+      this.Icon = window;
+  }
+
   private void UpdateNotificationAreaText ()
   {
+    this.UpdateStateIcons ();
     if (!this.cbJiggling.Checked)
     {
       this.niTray.Text = GetResourceString ("MainForm_TrayNotJiggling");
